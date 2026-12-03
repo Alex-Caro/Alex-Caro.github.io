@@ -103,8 +103,6 @@ function buyButtons() {
   return `
     <div class="row">
       <a class="btn" href="${esc(B.payhip)}" target="_blank" rel="noopener noreferrer">Buy direct (Payhip) · $${esc(B.price)}</a>
-      <a class="btn" href="${esc(B.amazonKindle)}" target="_blank" rel="noopener noreferrer">Kindle on Amazon · $${esc(B.kindlePrice)}</a>
-      <a class="btn" href="${esc(B.amazonPaperback)}" target="_blank" rel="noopener noreferrer">Paperback on Amazon · $${esc(B.paperbackPrice)}</a>
       <a class="btn ghost" href="#/read/front">Free sample</a>
     </div>`;
 }
@@ -117,7 +115,7 @@ function cover() {
       <div class="hero-grid">
         <img class="jacket" src="${coverImg()}" alt="Book cover. A United States flag before the White House at night.">
         <div>
-          <p class="kicker">${esc(B.subtitle)} · Direct $${esc(B.price)} · Kindle $${esc(B.kindlePrice)} · Paperback $${esc(B.paperbackPrice)}</p>
+          <p class="kicker">${esc(B.subtitle)} · Direct $${esc(B.price)}</p>
           <p class="headline">${esc(B.headline)}</p>
           <h1>${esc(B.title)}</h1>
           <p class="author">${esc(B.author)}</p>
@@ -168,10 +166,10 @@ function venmoApp() {
 function buy() {
   return `
     <section class="pad narrow">
-      <p class="kicker">Direct $${esc(B.price)} (Payhip) · Kindle $${esc(B.kindlePrice)} · Paperback $${esc(B.paperbackPrice)} (Amazon)</p>
+      <p class="kicker">Direct $${esc(B.price)} (Payhip)</p>
       <h1>${esc(B.cta)}</h1>
       <ol class="steps">
-        <li><b>1</b><span>Buy direct on Payhip for $${esc(B.price)} (card or PayPal, DRM-free, instant download), or on Amazon: Kindle $${esc(B.kindlePrice)} or paperback $${esc(B.paperbackPrice)}.</span></li>
+        <li><b>1</b><span>Buy direct on Payhip for $${esc(B.price)} (card or PayPal, DRM-free, instant download). Every sale goes straight to the author.</span></li>
         <li><b>2</b><span>Want to read it here too? Come back and tap I paid. Unlock this device.</span></li>
         <li><b>3</b><span>Venmo still works: @${esc(B.venmo)}, note ${esc(B.note)}.</span></li>
       </ol>
@@ -180,11 +178,9 @@ function buy() {
         <div>
           <p class="author">${esc(B.author)}</p>
           <p>${esc(B.title)}</p>
-          <p class="mono">Payhip direct $${esc(B.price)} · Amazon Kindle $${esc(B.kindlePrice)} · Paperback $${esc(B.paperbackPrice)}</p>
+          <p class="mono">Payhip direct $${esc(B.price)}</p>
           <div class="row">
             <a class="btn" href="${esc(B.payhip)}" target="_blank" rel="noopener noreferrer">Buy direct (Payhip) · $${esc(B.price)}</a>
-            <a class="btn" href="${esc(B.amazonKindle)}" target="_blank" rel="noopener noreferrer">Kindle on Amazon · $${esc(B.kindlePrice)}</a>
-            <a class="btn" href="${esc(B.amazonPaperback)}" target="_blank" rel="noopener noreferrer">Paperback on Amazon · $${esc(B.paperbackPrice)}</a>
           </div>
           <div class="row">
             <a class="btn ghost" href="${venmoApp()}">Venmo app</a>
@@ -227,7 +223,7 @@ function lockedView(item) {
       <aside>${sidebar(item.slug)}</aside>
       <article>
         <h1>${esc(item.title)}</h1>
-        <div class="gate"><p>This chapter is in the full book.</p><p>$${esc(B.price)} direct on Payhip (instant DRM-free download), or Kindle $${esc(B.kindlePrice)} / paperback $${esc(B.paperbackPrice)} on Amazon.</p><a class="btn" href="${esc(B.payhip)}" target="_blank" rel="noopener noreferrer">Buy direct (Payhip) · $${esc(B.price)}</a> <a class="btn" href="${esc(B.amazonKindle)}" target="_blank" rel="noopener noreferrer">Kindle on Amazon · $${esc(B.kindlePrice)}</a> <a class="btn" href="${esc(B.amazonPaperback)}" target="_blank" rel="noopener noreferrer">Paperback on Amazon · $${esc(B.paperbackPrice)}</a> <a class="btn ghost" href="#/read/front">Free sample</a></div>
+        <div class="gate"><p>This chapter is in the full book.</p><p>$${esc(B.price)} direct on Payhip (instant DRM-free download).</p><a class="btn" href="${esc(B.payhip)}" target="_blank" rel="noopener noreferrer">Buy direct (Payhip) · $${esc(B.price)}</a> <a class="btn ghost" href="#/read/front">Free sample</a></div>
         ${turnNav(item.slug)}
       </article>
     </section>`;
@@ -274,7 +270,7 @@ async function readView(slug) {
         ${mdToHtml(md)}
         ${
           gated
-            ? `<div class="gate"><p>${esc(B.cta)}</p><p>Sample ends here. $${esc(B.price)} direct on Payhip, or Kindle $${esc(B.kindlePrice)} / paperback $${esc(B.paperbackPrice)} on Amazon.</p><a class="btn" href="${esc(B.payhip)}" target="_blank" rel="noopener noreferrer">Buy direct (Payhip) · $${esc(B.price)}</a> <a class="btn" href="${esc(B.amazonKindle)}" target="_blank" rel="noopener noreferrer">Kindle on Amazon · $${esc(B.kindlePrice)}</a> <a class="btn" href="${esc(B.amazonPaperback)}" target="_blank" rel="noopener noreferrer">Paperback on Amazon · $${esc(B.paperbackPrice)}</a></div>`
+            ? `<div class="gate"><p>${esc(B.cta)}</p><p>Sample ends here. $${esc(B.price)} direct on Payhip.</p><a class="btn" href="${esc(B.payhip)}" target="_blank" rel="noopener noreferrer">Buy direct (Payhip) · $${esc(B.price)}</a></div>`
             : ""
         }
         ${turnNav(item.slug)}
